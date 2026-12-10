@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "va2xsphone",
+  "version": "${version}",
+  "name": "va2xs phone",
+  "description": "A phone with calls, messages, camera and FaceTime. Not craftable.",
+  "authors": ["va2xs"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.va2xs.phone.Va2xsPhone"],
+    "client": ["com.va2xs.phone.client.Va2xsPhoneClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": { "voicechat": "*" }
+}
