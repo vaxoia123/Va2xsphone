@@ -46,6 +46,8 @@ public final class PhoneNet {
         loadContacts();
         pool.submit(PhoneNet::fetchPublicIp);
         pool.submit(PhoneNet::listen);
+        pool.submit(() -> UPnP.mapPorts(PORT, CallManager.CALL_PORT));
+        CallManager.start();
     }
 
     public static void setMyName(String name) {

@@ -43,7 +43,7 @@ public class ContactsScreen extends Screen {
         }).bounds(x + 10, y + 102, 76, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("Back"),
-                b -> this.minecraft.gui.setScreen(new PhoneScreen())).bounds(x + 94, y + 102, 76, 20).build());
+                b -> this.minecraft.gui.setScreen(null)).bounds(x + 94, y + 102, 76, 20).build());
 
         List<PhoneNet.Contact> list = PhoneNet.contacts();
         for (int i = 0; i < Math.min(4, list.size()); i++) {
