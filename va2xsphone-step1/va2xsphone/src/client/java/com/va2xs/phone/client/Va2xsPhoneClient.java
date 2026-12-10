@@ -12,6 +12,8 @@ public class Va2xsPhoneClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        PhoneNet.start();
+
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("va2xsphone", "main"));
         OPEN_PHONE = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.va2xsphone.open", InputConstants.Type.KEYBOARD, InputConstants.KEY_P, category));
