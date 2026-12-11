@@ -69,4 +69,11 @@ final class FaceTimeApp {
             case IN_CALL -> {
                 g.text(font, "In call", x + 4, y + 30, 0xFFFFFFFF, false);
                 g.text(font, CallManager.peerName, x + 4, y + 44, 0xFFB0FFB0, false);
-                g.text(font, CallManager.muted ? "MUTED" : "Mic on", x +
+                g.text(font, CallManager.muted ? "MUTED" : "Mic on", x + 4, y + 60, CallManager.muted ? 0xFFFF7777 : 0xFF77FF77, false);
+                g.text(font, "Enter = mute", x + 4, y + h - 28, 0xFFB0B8C8, false);
+                g.text(font, "Back = hang up", x + 4, y + h - 16, 0xFFB0B8C8, false);
+            }
+        }
+        g.text(font, UPnP.status.length() > 20 ? UPnP.status.substring(0, 20) : UPnP.status, x + 2, y + h - 4, 0xFF7F8AA0, false);
+    }
+}
