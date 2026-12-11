@@ -1,6 +1,8 @@
-package com.va2xs.phone.client;
+package com.va2xs.phone.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.va2xs.phone.client.PhoneModel;
+import com.va2xs.phone.client.PhoneOverlay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
