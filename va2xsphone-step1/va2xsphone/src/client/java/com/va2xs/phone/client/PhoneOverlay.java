@@ -8,9 +8,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 public final class PhoneOverlay {
     public static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, ENTER = 4, BACK = 5;
     static final int W = 112, H = 186;
-    private static final String[] APPS = {"Contacts", "Messages", "FaceTime", "Subway Runner"};
+    private static final String[] APPS = {"Contacts", "Messages", "FaceTime", "Subway Runner", "Camera"};
 
-    public static boolean open = false;
+    public static volatile boolean open = false;
     static int app = -1;   // -1 = home screen
     static int sel = 0;
 
@@ -28,6 +28,7 @@ public final class PhoneOverlay {
             app = 2;
         }
         if (open && app == 3) RunnerGame.tick();
+        CameraApp.tick();
     }
 
     public static void key(int k) {
@@ -39,13 +40,16 @@ public final class PhoneOverlay {
             else if (k == ENTER) {
                 if (sel == 0 || sel == 1) mc.gui.setScreen(new ContactsScreen(""));
                 else if (sel == 2) app = 2;
-                else { app = 3; RunnerGame.reset(); }
+                else if (sel == 3) { app = 3; RunnerGame.reset(); }
+                else app = 4;
             }
         } else if (app == 2) {
             if (FaceTimeApp.onKey(k)) app = -1;
         } else if (app == 3) {
             if (k == BACK) app = -1;
             else RunnerGame.key(k);
+        } else if (app == 4) {
+            if (CameraApp.onKey(k)) app = -1;
         }
     }
 
@@ -66,9 +70,9 @@ public final class PhoneOverlay {
 
         if (app == -1) {
             for (int i = 0; i < APPS.length; i++) {
-                int ry = cy + 6 + i * 28;
-                g.fill(cx, ry, cx + cw, ry + 22, i == sel ? 0xFF4C6FA8 : 0xFF33445E);
-                g.text(font, APPS[i], cx + 8, ry + 7, 0xFFFFFFFF, false);
+                int ry = cy + 4 + i * 25;
+                g.fill(cx, ry, cx + cw, ry + 21, i == sel ? 0xFF4C6FA8 : 0xFF33445E);
+                g.text(font, APPS[i], cx + 8, ry + 6, 0xFFFFFFFF, false);
             }
             g.text(font, "Up/Down + Enter", cx, cy + ch - 24, 0xFFB0B8C8, false);
             g.text(font, "Back = close", cx, cy + ch - 12, 0xFFB0B8C8, false);
@@ -76,6 +80,8 @@ public final class PhoneOverlay {
             FaceTimeApp.render(g, font, cx, cy, cw, ch);
         } else if (app == 3) {
             RunnerGame.render(g, font, cx, cy, cw, ch);
+        } else if (app == 4) {
+            CameraApp.render(g, font, cx, cy, cw, ch);
         }
     }
 }
