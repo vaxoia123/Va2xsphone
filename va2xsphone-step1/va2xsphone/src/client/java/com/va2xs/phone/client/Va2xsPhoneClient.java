@@ -10,7 +10,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 
 public class Va2xsPhoneClient implements ClientModInitializer {
-    public static KeyMapping OPEN_PHONE, K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ENTER, K_BACK;
+    public static KeyMapping OPEN_PHONE, K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ENTER, K_BACK, K_ALT;
 
     private static KeyMapping reg(String id, int key, KeyMapping.Category c) {
         return KeyMappingHelper.registerKeyMapping(
@@ -29,6 +29,7 @@ public class Va2xsPhoneClient implements ClientModInitializer {
         K_RIGHT = reg("right", 262, category);
         K_ENTER = reg("enter", 257, category);
         K_BACK = reg("back", 259, category);
+        K_ALT = reg("mouse", 342, category);
 
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath("va2xsphone", "phone"),
@@ -44,6 +45,7 @@ public class Va2xsPhoneClient implements ClientModInitializer {
             while (K_RIGHT.consumeClick()) if (act) PhoneOverlay.key(PhoneOverlay.RIGHT);
             while (K_ENTER.consumeClick()) if (act) PhoneOverlay.key(PhoneOverlay.ENTER);
             while (K_BACK.consumeClick()) if (act) PhoneOverlay.key(PhoneOverlay.BACK);
+            while (K_ALT.consumeClick()) if (act) client.gui.setScreen(new PhoneScreen());
             if (client.player != null) PhoneOverlay.tick(client);
         });
     }

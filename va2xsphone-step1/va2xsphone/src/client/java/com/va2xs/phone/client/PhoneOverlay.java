@@ -10,7 +10,7 @@ public final class PhoneOverlay {
     static final int W = 112, H = 186;
     private static final String[] APPS = {"Contacts", "Messages", "FaceTime", "Subway Runner"};
 
-    static boolean open = false;
+    public static boolean open = false;
     static int app = -1;   // -1 = home screen
     static int sel = 0;
 
