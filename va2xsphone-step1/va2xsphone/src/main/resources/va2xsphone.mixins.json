@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "com.va2xs.phone.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["PhoneHandMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
