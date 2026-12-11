@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** While the phone is open, draw your arm holding the 3D phone in your main hand. */
+/** While the phone is open, draw your arm holding the 3D phone in the hand opposite your main hand. */
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class PhoneHandMixin {
     @Shadow
@@ -30,10 +30,10 @@ public abstract class PhoneHandMixin {
                                  float tickProgress, float pitch, InteractionHand hand, float swingProgress,
                                  ItemStack item, float equipProgress, PoseStack matrices,
                                  SubmitNodeCollector queue, int light, CallbackInfo ci) {
-        if (!PhoneOverlay.open || hand != InteractionHand.MAIN_HAND) return;
+        if (!PhoneOverlay.open || hand != InteractionHand.OFF_HAND) return;
         AbstractClientPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
-        HumanoidArm arm = player.getMainArm();
+        HumanoidArm arm = player.getMainArm().getOpposite();
         if (!player.isInvisible()) {
             matrices.pushPose();
             this.renderPlayerArm(matrices, queue, light, 0.0F, 0.0F, arm, playerState);
