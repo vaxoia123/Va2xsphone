@@ -4,11 +4,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 /** The phone as a HUD overlay: you keep walking while it's out. Controlled with arrow keys, Enter, Backspace. */
 public final class PhoneOverlay {
     public static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, ENTER = 4, BACK = 5;
     static final int W = 112, H = 186;
-    private static final String[] APPS = {"Contacts", "Messages", "FaceTime", "Subway Runner", "Camera"};
+    private static final ZoneOffset GMT4 = ZoneOffset.ofHours(4);
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH);
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    private static final String[] APPS = {"Contacts", "Messages", "FaceTime", "Subway Runner", "Camera", "Gallery"};
 
     public static volatile boolean open = false;
     static int app = -1;   // -1 = home screen
@@ -29,6 +38,7 @@ public final class PhoneOverlay {
         }
         if (open && app == 3) RunnerGame.tick();
         CameraApp.tick();
+        if (open && app == 5) GalleryApp.tick();
     }
 
     public static void key(int k) {
@@ -41,7 +51,8 @@ public final class PhoneOverlay {
                 if (sel == 0 || sel == 1) mc.gui.setScreen(new ContactsScreen(""));
                 else if (sel == 2) app = 2;
                 else if (sel == 3) { app = 3; RunnerGame.reset(); }
-                else app = 4;
+                else if (sel == 4) app = 4;
+                else { app = 5; GalleryApp.open(); }
             }
         } else if (app == 2) {
             if (FaceTimeApp.onKey(k)) app = -1;
@@ -50,6 +61,8 @@ public final class PhoneOverlay {
             else RunnerGame.key(k);
         } else if (app == 4) {
             if (CameraApp.onKey(k)) app = -1;
+        } else if (app == 5) {
+            if (GalleryApp.onKey(k)) app = -1;
         }
     }
 
@@ -66,22 +79,27 @@ public final class PhoneOverlay {
         g.fill(x + W / 2 - 14, y, x + W / 2 + 14, y + 4, 0xFF0A0A0E);
 
         int cx = x + 6, cy = y + 18, cw = W - 12, ch = H - 24;
+        ZonedDateTime now = ZonedDateTime.now(GMT4);
         g.text(font, "va2xs phone", x + 8, y + 6, 0xFFFFFFFF, true);
+        g.text(font, now.format(TIME), x + W - 34, y + 6, 0xFFB0B8C8, false);
 
         if (app == -1) {
             for (int i = 0; i < APPS.length; i++) {
-                int ry = cy + 4 + i * 25;
-                g.fill(cx, ry, cx + cw, ry + 21, i == sel ? 0xFF4C6FA8 : 0xFF33445E);
+                int ry = cy + 4 + i * 22;
+                g.fill(cx, ry, cx + cw, ry + 20, i == sel ? 0xFF4C6FA8 : 0xFF33445E);
                 g.text(font, APPS[i], cx + 8, ry + 6, 0xFFFFFFFF, false);
             }
-            g.text(font, "Up/Down + Enter", cx, cy + ch - 24, 0xFFB0B8C8, false);
-            g.text(font, "Back = close", cx, cy + ch - 12, 0xFFB0B8C8, false);
+            g.text(font, now.format(TIME) + "  (GMT+4)", cx + 2, cy + 137, 0xFFFFFFFF, false);
+            g.text(font, now.format(DAY), cx + 2, cy + 147, 0xFFB0B8C8, false);
+            g.text(font, now.format(DATE), cx + 2, cy + 157, 0xFFB0B8C8, false);
         } else if (app == 2) {
             FaceTimeApp.render(g, font, cx, cy, cw, ch);
         } else if (app == 3) {
             RunnerGame.render(g, font, cx, cy, cw, ch);
         } else if (app == 4) {
             CameraApp.render(g, font, cx, cy, cw, ch);
+        } else if (app == 5) {
+            GalleryApp.render(g, font, cx, cy, cw, ch);
         }
     }
 }
